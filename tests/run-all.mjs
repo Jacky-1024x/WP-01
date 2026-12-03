@@ -13,6 +13,7 @@ const FILES = [
   'kakuro.mjs',
   'queens.mjs',
   'flow.mjs',
+  'mathpatterns.mjs',
 ];
 
 const failed = [];

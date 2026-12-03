@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>数形找规律 · H5 游戏合集</title>
+  <meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="游戏合集">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="mathpatterns.css">
+  <script type="module" src="mathpatterns.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="icon-btn" href="../../" aria-label="返回主页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1>数形找规律</h1>
+      <button class="icon-btn" id="levelsBtn" aria-label="选关">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="2" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="2" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="2" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" data-sound-toggle aria-label="音效开关"></button>
+      <button class="icon-btn" id="helpBtn" aria-label="玩法说明">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg>
+      </button>
+    </header>
+
+    <div class="meta-row">
+      <span class="pill">章节 <b id="chapter">入门</b></span>
+      <span class="pill">进度 <b id="progress">1 / 120</b></span>
+    </div>
+
+    <div class="title-line">
+      <h2 id="levelTitle">第 1 关</h2>
+      <p id="levelSub">找出数字规律，填出问号里的数</p>
+    </div>
+
+    <main class="board-wrap">
+      <div class="board-card">
+        <div class="board" id="board" role="grid" aria-label="题目"></div>
+      </div>
+    </main>
+
+    <div class="dock">
+      <div class="hint-box" id="hintBox" hidden>
+        <div id="hintText"></div>
+      </div>
+      <div class="input-view" id="inputView">输入答案</div>
+      <div class="numpad" role="group" aria-label="数字键盘">
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <button type="button" data-key="-">±</button>
+        <button type="button" data-key="0">0</button>
+        <button type="button" data-key="back" aria-label="退格">⌫</button>
+      </div>
+      <div class="dock-actions">
+        <button class="btn" id="hintBtn" data-sfx="none">提示</button>
+        <button class="btn" id="clearBtn" data-sfx="none">清空</button>
+        <button class="btn primary" id="submitBtn" data-sfx="none">提交</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="level-sheet" id="levelSheet" hidden>
+    <div class="level-panel" role="dialog" aria-label="选关">
+      <header>
+        <h3>选关</h3>
+        <button class="icon-btn" id="closeLevels" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="level-list" id="levelList"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="resultModal" hidden>
+    <div class="modal-card">
+      <h2 id="resultTitle">找对规律了！</h2>
+      <p id="resultDetail"></p>
+      <div class="stats" id="resultStats"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">再玩一次</button>
+        <button class="btn primary" id="nextBtn">下一关</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="helpModal" hidden>
+    <div class="modal-card help">
+      <h2>玩法说明</h2>
+      <ul>
+        <li>看图中给出的数字，找出它们之间的规律。</li>
+        <li>虚线圆里是问号，用键盘或底部数字键填出答案后点「提交」。</li>
+        <li>共 120 关，分入门 / 进阶 / 挑战 / 精通 / 大师五章，由易到难。</li>
+        <li>卡住时可用「提示」；进度会自动保存在本机。</li>
+        <li>电脑上：数字键输入，Backspace 退格，Enter 提交。</li>
+      </ul>
+      <div class="actions"><button class="btn primary" id="helpClose">知道了</button></div>
+    </div>
+  </div>
+</body>
+</html>

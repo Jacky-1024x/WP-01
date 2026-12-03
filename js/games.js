@@ -164,4 +164,13 @@ self.H5_GAMES = [
     tags: ['益智', '逻辑'],
     files: ['index.html', 'flow.css', 'flow.js', 'engine.js', 'levels.js'],
   },
+  {
+    id: 'mathpatterns',
+    name: '数形找规律',
+    desc: '看数字排成的图形，找出加减乘除、数列或对称规律，填出问号。120 关，由易到难五章。',
+    path: 'games/mathpatterns/',
+    icon: 'icons/mathpatterns.svg',
+    tags: ['益智', '逻辑'],
+    files: ['index.html', 'mathpatterns.css', 'mathpatterns.js', 'engine.js', 'levels.js'],
+  },
 ];
