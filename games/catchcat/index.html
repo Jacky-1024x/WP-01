@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>围住小猫 · H5 游戏合集</title>
+  <meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="游戏合集">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="catchcat.css">
+  <script type="module" src="catchcat.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="icon-btn" href="../../" aria-label="返回主页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1>围住小猫</h1>
+      <button class="icon-btn" data-sound-toggle aria-label="音效开关"></button>
+      <button class="icon-btn" id="helpBtn" aria-label="玩法说明">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg>
+      </button>
+    </header>
+
+    <div class="level-bar">
+      <div class="levels" id="levels" role="tablist" aria-label="关卡"></div>
+    </div>
+
+    <div class="status" aria-live="polite">
+      <div class="stat"><span>步数</span><b id="steps">0</b></div>
+      <div class="stat" id="exitStat"><span>出口</span><b id="exit">—</b></div>
+      <div class="stat"><span>三星</span><b id="par">—</b></div>
+    </div>
+    <p class="sub" id="sub"></p>
+
+    <main class="board-wrap">
+      <svg id="board" role="img" aria-label="六边形棋盘，点空格立围栏"></svg>
+    </main>
+
+    <div class="controls">
+      <div class="controls-row">
+        <button class="ctrl-btn" id="undoBtn" type="button" data-sfx="none" aria-label="撤销">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>撤销<em id="undoCount" hidden></em></span>
+        </button>
+        <button class="ctrl-btn" id="restartBtn" type="button" data-sfx="none" aria-label="重来这局">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>重来</span>
+        </button>
+        <button class="ctrl-btn" id="newBtn" type="button" data-sfx="none" aria-label="换一局">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>换局</span>
+        </button>
+        <button class="ctrl-btn" id="skinBtn" type="button" data-sfx="none" aria-label="切换形象">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 8.2 7 4.8l3.2 1.6M15.8 8.2 17 4.8l-3.2 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="skinLabel">小狐</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="resultModal" hidden>
+    <div class="modal-card">
+      <h2 id="resultTitle"></h2>
+      <p id="resultDetail"></p>
+      <div class="record" id="resultRecord" hidden>新纪录！</div>
+      <div class="stars" id="resultStars"></div>
+      <div class="stats" id="resultStats"></div>
+      <div class="actions">
+        <button class="btn" id="lookBtn" type="button">看棋盘</button>
+        <button class="btn" id="sameBtn" type="button">重来这局</button>
+        <button class="btn" id="againBtn" type="button">换一局</button>
+        <button class="btn primary" id="nextBtn" type="button">下一关</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="helpModal" hidden>
+    <div class="modal-card help">
+      <h2>玩法说明</h2>
+      <ul>
+        <li>棋盘是六边形格子。小猫站在正中间，四周已经有一些围栏。</li>
+        <li>点一个空格子，就在那里再立一道围栏。接着它沿着最短的出路跳一格。</li>
+        <li>通向边缘的路全部切断就赢，不必贴着它围一圈。它只要踩上边缘的格子，这局就输了。</li>
+        <li>五关按顺序解锁。棋盘从 9×9 放到 13×13，之后开局围栏从 16 道减到 8 道。</li>
+        <li>步数越少星越多。前三关每局可以撤销一次。换成小狐后，规则和成绩都不变。</li>
+        <li>「重来」保留这局开局的围栏，「换局」重新摆。</li>
+      </ul>
+      <div class="actions"><button class="btn primary" id="helpClose" type="button">知道了</button></div>
+    </div>
+  </div>
+</body>
+</html>

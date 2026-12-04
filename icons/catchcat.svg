@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#65a30d"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="url(#g)"/>
+  <g fill="#ecfccb" stroke="#14532d" stroke-width="2" stroke-linejoin="round">
+    <polygon points="48,20 64,29 64,47 48,56 32,47 32,29"/>
+    <polygon points="48,48 64,57 64,75 48,84 32,75 32,57"/>
+    <polygon points="30,34 46,43 46,61 30,70 14,61 14,43"/>
+    <polygon points="66,34 82,43 82,61 66,70 50,61 50,43"/>
+  </g>
+  <g fill="none" stroke="#f5e6c8" stroke-width="3" stroke-linecap="round">
+    <path d="M20 28v10M28 24v14M24 34h8"/>
+    <path d="M68 28v10M76 24v14M72 34h8"/>
+  </g>
+  <g>
+    <circle cx="48" cy="46" r="9" fill="#f6e7c1"/>
+    <path d="M40 40 42.5 32 46 39Z" fill="#e7c48a"/>
+    <path d="M56 40 53.5 32 50 39Z" fill="#e7c48a"/>
+    <circle cx="44.5" cy="46" r="1.4" fill="#3f2a1d"/>
+    <circle cx="51.5" cy="46" r="1.4" fill="#3f2a1d"/>
+    <path d="M48 48.2 50 50.2h-4Z" fill="#e07a7a"/>
+  </g>
+</svg>

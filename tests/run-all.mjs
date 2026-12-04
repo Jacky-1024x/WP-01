@@ -14,6 +14,7 @@ const FILES = [
   'queens.mjs',
   'flow.mjs',
   'mathpatterns.mjs',
+  'catchcat.mjs',
 ];
 
 const failed = [];

@@ -173,4 +173,13 @@ self.H5_GAMES = [
     tags: ['益智', '逻辑'],
     files: ['index.html', 'mathpatterns.css', 'mathpatterns.js', 'engine.js', 'levels.js'],
   },
+  {
+    id: 'catchcat',
+    name: '围住小猫',
+    desc: '在六边形院子里一格格立围栏，切断出口，别让小猫跑到边缘。五关，步数越少星越多。',
+    path: 'games/catchcat/',
+    icon: 'icons/catchcat.svg',
+    tags: ['益智', '单人'],
+    files: ['index.html', 'catchcat.css', 'catchcat.js', 'engine.js'],
+  },
 ];
